@@ -19,8 +19,10 @@ RUN cd /tmp \
     && mv /tmp/wkhtmltox/lib/* /usr/local/lib \
     && mkdir -p /usr/local/share/man/man1 \
     && mv /tmp/wkhtmltox/share/man/man1/* /usr/local/share/man/man1 \
-    && rm -rf /usr/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz \
-    && rm -rf /usr/wkhtmltox
+    && rm -rf /tmp/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz \
+    && rm -rf /tmp/wkhtmltox /tmp/libssl1.1_1.1.0g-2ubuntu4_amd64.deb \
+    && curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | bash \
+    && apt-get install -y symfony-cli
 
 ADD php.ini /etc/php.d/
 
